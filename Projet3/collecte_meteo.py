@@ -1,7 +1,8 @@
 import os
-from urllib import response
 import requests
 from dotenv import load_dotenv
+import psycopg2
+from datetime import datetime 
 
 
 load_dotenv()
@@ -19,7 +20,31 @@ params = {
     "lang": "fr"
 }
 
+
 request = requests.get("https://api.openweathermap.org/data/2.5/weather", params=params)
 if request.status_code == 200:
     data = request.json()
-    print(data)
+    ville = data["name"]
+    temperature = data["main"]["temp"]
+    humidité = data["main"]["humidity"]
+    description = data["weather"][0]["description"]
+    print(f"à {ville}, il fait {temperature}°C, humidité à {humidité}%, ciel: {description}.")
+
+connexion = psycopg2.connect(
+    host="localhost",
+    port=5432,
+    dbname=os.getenv("POSTGRES_DB"),
+    user=os.getenv("POSTGRES_USER"),
+    password=os.getenv("POSTGRES_PASSWORD"),
+)
+print("Connecté à la base !")
+
+curseur = connexion.cursor()
+curseur.execute(
+    "INSERT INTO meteo (ville, temperature, humidite, description, date_mesure) VALUES (%s, %s, %s, %s, %s)",
+    (ville, temperature, humidité, description, datetime.now())
+)
+connexion.commit()
+curseur.close()
+
+connexion.close()
