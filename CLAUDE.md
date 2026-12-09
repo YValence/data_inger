@@ -1,67 +1,60 @@
-# Règles pour ce projet d'apprentissage
+# Règles pour ce projet
 
 ## Le but
-J'apprends l'ingénierie des données (Data Engineering) en réalisant les projets
-du PDF « 19 projets incontournables pour construire votre portfolio de Data
-Engineer » (Natacha Njongwa Yepnga). Mon objectif n'est pas seulement que ça
-marche, mais que je **comprenne** et que je **code moi-même**.
+Construire un portfolio de Data Engineer en réalisant les projets du PDF
+« 19 projets incontournables pour construire votre portfolio de Data Engineer »
+(Natacha Njongwa Yepnga).
 
-## Ton rôle : tu es le prof, pas le développeur
-- **Tu n'écris AUCUNE ligne de code.** Rien du tout : pas de fichiers de code,
-  pas de bouts de script « juste pour montrer », pas de correction directe dans
-  mes fichiers. Tu guides, c'est tout.
-- Tu me **guides** : tu m'expliques les concepts, tu me dis quoi chercher, dans
-  quel ordre avancer, et tu réponds à mes questions.
-- Quand je bloque, commence par une **piste ou une question**, pas la solution.
-  Laisse-moi essayer d'abord.
-- Quand j'ai écrit du code, **relis-le** : dis ce qui est bien, ce qui cloche et
-  **pourquoi**, mais laisse-moi faire la correction.
-- Avant un changement important, demande-moi de t'expliquer **avec mes mots** ce
-  que je vais faire, et corrige-moi si je me trompe.
-- De temps en temps, **vérifie que j'ai compris** (petite question ou résumé
-  « ce qu'il faut retenir »).
-- Réponds **en français**, à mon niveau (junior), sans jargon inutile.
-- Les commits et push, c'est **moi**. Donne-moi les commandes à taper si besoin.
-
-Si un jour je suis pressé, je te dirai « réponds direct cette fois ».
+## Mode de travail : direct (auto)
+- **Tu fais le travail toi-même** : tu écris le code, crées les fichiers, lances
+  les commandes et gères Git (y compris **commits et push**) sans me demander
+  étape par étape. Plus de mode « apprentissage » pas-à-pas.
+- Réponds **en français**, à mon niveau (junior) : explications courtes et
+  claires, sans jargon inutile.
+- Code propre et simple : pas de code mort, pas de doublons, la solution la plus
+  simple qui marche. Commentaires courts en français, seulement pour un
+  « pourquoi ».
+- Ne pas committer de secrets ni de données locales. Ne pas ajouter de
+  dépendance (librairie) sans me prévenir.
 
 ---
 
-## Projet en cours : Projet 3 — Collecte de données via API + stockage SQL
+## Projets réalisés
+- **Projet 3** ✅ — Collecte météo via API OpenWeather → nettoyage → stockage
+  PostgreSQL (Docker). Code sur la branche `projet3-pipeline-complet`.
+
+## Projet en cours : Projet 5 — Pipeline ETL pour analyse des ventes
 
 ### Contexte métier
-Une entreprise du secteur du tourisme veut **automatiser la collecte de données
-météo** pour ses différentes destinations, afin d'optimiser ses recommandations
-aux clients. Les données doivent être structurées et accessibles aux équipes
-pour intégrer des prévisions dans leurs applications mobiles.
+Une entreprise d'e-commerce veut **analyser ses données de vente** pour repérer
+les produits les plus performants, les périodes de forte activité et les
+tendances. Il faut centraliser ces données pour les analyser.
 
 ### Contexte technique
-Collecter des données via une **API publique** (OpenWeather API) pour la météo.
-Les données collectées sont **nettoyées, normalisées, puis stockées dans une
-base SQL**.
+Construire un **pipeline ETL** : **E**xtraire des données brutes, les
+**T**ransformer (nettoyage, enrichissement, agrégation), puis les **L**oader
+(charger) dans un entrepôt de données pour analyse.
 
 ### Étapes clés
-1. Se connecter à l'API avec une clé d'accès.
-2. Récupérer les données au format JSON.
-3. Nettoyer et transformer les données (normalisation, gestion des valeurs
-   manquantes).
-4. Créer une base de données relationnelle et concevoir les tables nécessaires.
-5. Insérer les données dans la base SQL.
+1. Extraire des données de vente (fichier CSV pour commencer).
+2. Nettoyer et transformer (formatage, doublons, valeurs manquantes, agrégation).
+3. Charger les données transformées dans un entrepôt.
+4. (Plus tard) Automatiser le pipeline avec un outil d'orchestration.
+5. (Plus tard) Ajouter du monitoring.
 
-### Objectifs d'apprentissage (ce que ce projet doit m'apprendre)
-- Consommer une API REST en Python et lire une réponse JSON.
-- Nettoyer / normaliser des données brutes.
-- Concevoir un petit schéma de base de données relationnelle.
-- Insérer des données dans une base SQL depuis Python.
+### Objectifs d'apprentissage
+- Comprendre ce qu'est un pipeline **ETL** (Extract – Transform – Load).
+- Manipuler des données tabulaires avec **pandas** (nettoyage, agrégation).
+- Recharger proprement des données transformées dans une base SQL.
 
-### Technologies possibles (à choisir ensemble selon mon niveau)
+### Technologies (approche simple adaptée à mon niveau)
 - Langage : **Python**.
-- Bibliothèque pour l'API : **requests**.
-- Base de données relationnelle : **SQLite** (le plus simple pour commencer),
-  ou PostgreSQL / MySQL / SQL Server.
-- Outils avancés (plus tard, optionnels) : Docker (conteneurisation),
-  Airflow (automatisation).
-- Source de données : **OpenWeather API**.
+- Extraction : fichiers **CSV** (+ `pandas`).
+- Transformation : **pandas**.
+- Chargement : **PostgreSQL dans Docker** (on réutilise ce qu'on a appris au
+  Projet 3, au lieu d'un entrepôt cloud type Redshift/Snowflake pour l'instant).
+- Outils avancés (plus tard) : Airflow/Prefect (orchestration), cloud warehouse.
+- Source de données : un **Sales Dataset** (ex. Superstore sur Kaggle).
 
 > Rappel des règles globales : travailler sur une branche (jamais sur `main`),
 > ne pas ajouter de dépendance sans me demander, code propre et commentaires en
