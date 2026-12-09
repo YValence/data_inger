@@ -14,3 +14,6 @@ __pycache__/
 
 # Le PDF source (droits d'auteur, pas du code)
 *.pdf
+
+# Fichier d'instructions perso (ne pas publier)
+CLAUDE.md
